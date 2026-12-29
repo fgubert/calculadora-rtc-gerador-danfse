@@ -1,6 +1,7 @@
 package service
 
 import (
+	"cmp"
 	"strings"
 	"time"
 
@@ -426,8 +427,9 @@ func (p *ServicoApresentacaoDanfse) montarTributacaoIBSCBS(nota models.NFSe) pre
 	cClassTrib := "-"
 	cIndOp := "-"
 	if nota.InfNFSe.IBSCBS != nil && dps.IBSCBS != nil {
-		cst = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CST)
-		cClassTrib = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CClassTrib)
+		trib := dps.IBSCBS.Valores.Trib
+		cst = presentation.TracoSeVazio(cmp.Or(trib.CST, trib.GIBSCBS.CST))
+		cClassTrib = presentation.TracoSeVazio(cmp.Or(trib.CClassTrib, trib.GIBSCBS.CClassTrib))
 		cIndOp = presentation.TracoSeVazio(dps.IBSCBS.CIndOp)
 	}
 

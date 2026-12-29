@@ -327,8 +327,12 @@ type ValoresIBSCBS struct {
 	Trib TribIBSCBS `xml:"trib"`
 }
 
+// TribIBSCBS: layout 1.02 (NT 009, item 2.16) carries CST and cClassTrib
+// directly under trib; layout 1.01 nests them in gIBSCBS.
 type TribIBSCBS struct {
-	GIBSCBS GIBSCBS `xml:"gIBSCBS"`
+	CST        string  `xml:"CST"`
+	CClassTrib string  `xml:"cClassTrib"`
+	GIBSCBS    GIBSCBS `xml:"gIBSCBS"`
 }
 
 type GIBSCBS struct {
